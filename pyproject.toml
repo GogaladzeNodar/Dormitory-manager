@@ -1,0 +1,23 @@
+[project]
+name = "student-room-analysis"
+version = "0.1.0"
+description = "dormitory room analysis tool"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mysql-connector-python>=8.3.0",
+    "pandas>=2.2.0",
+]
+
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=23.1.0",
+    "flake8>=6.0.0",
+    "python-dotenv>=1.0.0"
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
