@@ -1,8 +1,8 @@
 import os
 from typing import List, Dict, Any
 from utils.data_loader.data_loading_strategies import (
-    DataLoaderStrategy,
-    JsonDataLoaderStrategy,
+    DataLoadingStrategy,
+    JSONDataLoadingStrategy,
 )
 
 
@@ -11,12 +11,12 @@ class DataLoader:
     Class to handle data loading using the strategy pattern.
     """
 
-    def __init__(self, base_path: str, strategy: DataLoaderStrategy):
+    def __init__(self, base_path: str, strategy: DataLoadingStrategy = None):
         """
         Initializes the DataLoader with a specific loading strategy.
         """
         self.base_path = base_path
-        self._strategy = strategy if strategy else JsonDataLoaderStrategy()
+        self._strategy = strategy if strategy else JSONDataLoadingStrategy()
 
     def load_rooms_data(self, file_name: str) -> List[Dict[str, Any]]:
         """
