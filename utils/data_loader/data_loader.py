@@ -1,44 +1,40 @@
 import os
+import json
 from typing import List, Dict, Any
-from utils.data_loader.data_loading_strategies import (
-    DataLoaderStrategy,
-    JsonDataLoaderStrategy,
-)
 
 
 class DataLoader:
     """
-    Class to handle data loading using the strategy pattern.
+    DataLoader is responsible for loading and processing data from JSON files.
     """
 
-    def __init__(self, base_path: str, strategy: DataLoaderStrategy):
+    @staticmethod
+    def load_data_from_file(file_path: str) -> List[Dict[str, Any]]:
         """
-        Initializes the DataLoader with a specific loading strategy.
-        """
-        self.base_path = base_path
-        self._strategy = strategy if strategy else JsonDataLoaderStrategy()
+        Loads data from a JSON file.
 
-    def load_rooms_data(self, file_name: str) -> List[Dict[str, Any]]:
+        :param file_path: Path to the JSON file.
+        :return: List of dictionaries containing the data.
         """
-        Loads room data from a JSON file.
-        """
-        file_path = os.path.join(self.base_path, file_name)
-        return self._strategy.load_data(file_path)
+        if not os.path.exists(file_path):
+            raise FileNotFoundError(f"File '{file_path}' does not exist.")
 
-    def load_students_data(self, file_name: str) -> List[Dict[str, Any]]:
-        """
-        Loads student data from a JSON file.
-        """
-        file_path = os.path.join(self.base_path, file_name)
-        return self._strategy.load_data(file_path)
+        try:
+            with open(file_path, "r", encoding="utf-8") as file:
+                data = json.load(file)
+                if not isinstance(data, list):
+                    raise ValueError(f"Data in '{file_path}' is not a list.")
+                return data
+        except json.JSONDecodeError as e:
+            raise ValueError(f"Error decoding JSON from '{file_path}': {e}")
+        except Exception as e:
+            raise RuntimeError(
+                f"An error occurred while loading data from '{file_path}': {e}"
+            )
 
-    def load_all_data(self) -> Dict[str, List[Dict[str, Any]]]:
-        """
-        Loads all data from the specified JSON files.
-        """
-        rooms = self.load_rooms_data("rooms.json")
-        students = self.load_students_data("students.json")
-        return {
-            "rooms": rooms,
-            "students": students,
-        }
+
+# here i think to divide loader will be good
+# like this - def load_rooms_data() and def load_students_data()
+# if in future we have different data structure for rooms and students
+# and they need different processing
+# but for now, we can keep it simple
